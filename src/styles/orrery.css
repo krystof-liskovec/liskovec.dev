@@ -1074,6 +1074,15 @@ html[data-orrery-skip-intro] .solar-system.is-canvas-ready .solar-caption {
     --canvas-bleed-bottom: max(clamp(96px, 14vh, 140px), var(--focus-viewport-bleed-bottom, 0px));
 }
 
+/* While expanded, the canvas grows to the viewport edges on every scroll, so
+   it can sit on top of everything below the hero. Stack the following page
+   content above it (like .site-header) so the backdrop never swallows clicks. */
+.solar-hero ~ *,
+.site-shell > footer {
+    position: relative;
+    z-index: 2;
+}
+
 /* The focus canvas is intentionally allowed to paint to the viewport edge,
    but it must never become a page-level scrollable overflow source. Keep this
    clipping stable so toggling focus cannot make the layout reflow for a frame. */
